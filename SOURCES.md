@@ -22,6 +22,7 @@ release, and the next run documents it. The refresh adds each version it documen
 **Never remove one**: the run would document that release again.
 
 <!-- release-ledger:start -->
+26.0.3
 <!-- release-ledger:end -->
 
 ## Baseline (2026-12-18)
@@ -31,7 +32,7 @@ The automation was installed on 2026-12-18. The newest release in the release no
 **Released but not yet in the release notes.** These are left out of the ledger, so the first run
 documents them, oldest first. The refresh removes each line once it is documented.
 
-- `26.0.3` (b33d2a4a207f, 2026-12-16)
+*None. All catch-up releases are documented.*
 
 The pages were **not** re-verified against the latest release at install. A full check does
 that, and runs only when someone asks for it (`run-refresh.sh --repo <name> --full`).
@@ -43,14 +44,14 @@ that, and runs only when someone asks for it (`run-refresh.sh --repo <name> --fu
 Rewritten by each weekly full check: doc-impacting changes on `main` that no release
 contains yet. Early warning for writers, not documentation.
 
-*None recorded yet.*
+2026-12-18: none. `main` is the release signal, so its head (26.0.3) is the latest release and nothing on `main` is unreleased.
 
 ## Delta history
 
 Newest first. One entry per release documented: the release, its previous release, the pages
 changed and the tickets behind them, and the tickets judged to have no doc impact.
 
-*None yet.*
+- 2026-12-18 — **26.0.3** (b33d2a4a207f). Previous: 26.0.2, as set by the version bump on 2026-09-02 (03d8e5d); no ref marks 26.0.2 as a release. Pages: `docs/continuous-task.md` (Client Certificate now required; heartbeat presents the client certificate and follows Validate Server Certificate), `docs/release-notes.md` (new "ACS Continuous Task 26.0.3" section). Tickets: CON-1990 (HTTPS, client certificate, Certificate Password, Validate Server Certificate; already described on the agent page, checked against the code), CON-3088 (client certificate required for every call, including the heartbeat; error text on failed tasks). No doc impact: the version bump in CON-3088.
 
 ## Coverage
 
