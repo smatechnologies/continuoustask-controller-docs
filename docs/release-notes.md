@@ -12,6 +12,18 @@ sidebar_label: 'Release notes'
 
 ## 26
 
+### ACS Continuous Task 26.0.3
+
+### What's new
+
+:eight_spoked_asterisk: The Continuous Task agent connects to the Continuous Task Controller over HTTPS and presents the client certificate set in the **Client Certificate** and **Certificate Password** fields on every call, including the heartbeat.
+
+:eight_spoked_asterisk: The **Client Certificate** field is now required in the Continuous Task agent definition.
+
+:eight_spoked_asterisk: The new **Validate Server Certificate** option rejects a Continuous Task Controller certificate that is untrusted, expired or does not match the **API Address**.
+
+:eight_spoked_asterisk: When a task cannot reach the Continuous Task Controller, for example because the client certificate cannot be loaded, the task fails with the error text instead of a bare "Failed", and the job log shows the full error.
+
 ### 2.1.0
 
 Requires matching ACS Continuous task 26.0.3.

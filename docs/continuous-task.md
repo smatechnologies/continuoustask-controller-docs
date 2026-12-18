@@ -88,7 +88,7 @@ To define the ACS Continuous Task connection, complete the following steps:
    - In the **API Address** field (required), enter the address of the Continuous Task Controller Executor Rest-API (host name or IP address, without a scheme). The agent always connects using HTTPS, so the Controller must be deployed with TLSMODE=REQUIRE.
    - In the **API Port** field (required), enter the configured port number associated with the Continuous Task Controller Executor Rest-API.
    - In the **Retain Log Files** field, enter the number of days to retain the job log files (default 30). Job logs are written to the jobOutput/ContinuousTask folder of the plugin, one KubeJob-*.log file per run.
-   - In the **Client Certificate** field, enter the full path to the client .pfx file (i.e. c:\test\pki\caller.pfx).
+   - In the **Client Certificate** field (required), enter the full path to the client .pfx file (i.e. c:\test\pki\caller.pfx). Starting with version 26.0.3, the agent presents this certificate on every call to the Continuous Task Controller, including the heartbeat, and every call fails if no certificate is set. The file must be readable by the account the OpCon agent runs as.
    - In the **Certificate Password** field, enter the password associated with the certificate defined in the **Client Certificate** field.
    - To validate the server certificate, select the **Validate Server Certificate** checkbox. Reject the Controller certificate if it is untrusted, 
      expired or does not match the API Address. Leave disabled for a self-signed Controller certificate.
@@ -96,7 +96,7 @@ To define the ACS Continuous Task connection, complete the following steps:
 7. Select **Communications Settings**, set **Requires XML Escape Sequences:User-Defined** to **True**, then select **Save**.
 8. Select the **Change Communication Status** button and select **Enable Full Comm**
 
-Once **Enable Full Comm** has been selected, the agent will submit a **heartbeat** request to establish if the Continuous Task Controller is available. The heartbeat does not present the client certificate and does not validate the server certificate.
+Once **Enable Full Comm** has been selected, the agent will submit a **heartbeat** request to establish if the Continuous Task Controller is available. The heartbeat presents the client certificate and, when **Validate Server Certificate** is selected, validates the server certificate, in the same way as every other call to the Continuous Task Controller.
 
 ## Continuous Task Configuration
 
