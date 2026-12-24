@@ -52,6 +52,22 @@ The general message flow associated with the Continuous Task Controller is as fo
      - The Continuous Task Agent submits a tasklogs request using the GUID.
      - The Continuous Task Agent submits a taskcleanup request using the GUID.
 
+## Supported Modes
+The Continuous Task Controller supports two modes.
+
+### Cluster-wide
+In this mode, the Continuous Custom Rsource definition and a single Continuous Task Controller are installed within the **continuous-system** namespace.
+The single controller then executes tasks across all namespaces within the Kubernetes cluster.
+
+![Cluster-wide Mode](../static/img/cluster-wide-mode.png)
+
+### Specific Namespace
+In this mode, the Continuous Custom Rsource definition is installed within the **continuous-system** namespace and a Continuous Task Controller is installed for each supported namespace.
+A separate ACS Continuous Task Agent is required for each installed Continuous Task Controller.
+In this mode, the tasks are registered with the Continuous Custom Resource Definition which supports definitions for the entire cluster. The Continuous Task Controller then only monitors a specific namespace receiving events for only that namespace. Task execution is then limited to tasks associated with the namespace.
+
+![NameSpace Mode](../static/img/namespace-mode.png)
+
 ## Components
 
 ### Continuous Resource Definition
