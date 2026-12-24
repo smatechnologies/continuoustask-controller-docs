@@ -109,11 +109,11 @@ Receives requests from the scheduler through the Executor API and runs Jobs.
 | Endpoint | Type | Description |
 |---|---|---|
 | **heartbeat** | GET | Health check for the probes (`/continuoustc/api/heartbeat`). Returns status, host system, whether the watcher is connected, the number of task cache entries (empty after a restart) and a timestamp. Never requires a client certificate |
-| **taskstart** | POST | Body: {name, namespace, envars}. Reads the ContinuousTask, builds a Job from its template with the request's env vars merged in, creates it, and returns a new GUID as the task id. Returns 404 CRD_NOT_FOUND if the resource doesn't exist |
-| **taskstatus/{id}** | GET | Returns Pending, Running, Succeeded, Failed, Suspended or Unknown, worked out from the Job |
-| **tasklogs/{id}** | GET | Combines the logs of all the Job's Pods |
-| **tasksuspend/{id}** | POST | Cancels the task: sets spec.suspend, then deletes the Job. Returns 409 if the task has already finished, and the id stops working afterwards |
-| **taskcleanup/{id}** | POST | Deletes the Job, with a UID precondition and Background propagation so its Pods are removed too. Idempotent |
+| **taskstart** | POST | Body: `{name, namespace, envars}`. Reads the ContinuousTask, builds a Job from its template with the request's env vars merged in, creates it, and returns a new GUID as the task id. Returns 404 CRD_NOT_FOUND if the resource doesn't exist |
+| **taskstatus/\{id\}** | GET | Returns Pending, Running, Succeeded, Failed, Suspended or Unknown, worked out from the Job |
+| **tasklogs/\{id\}** | GET | Combines the logs of all the Job's Pods |
+| **tasksuspend/\{id\}** | POST | Cancels the task: sets spec.suspend, then deletes the Job. Returns 409 if the task has already finished, and the id stops working afterwards |
+| **taskcleanup/\{id\}** | POST | Deletes the Job, with a UID precondition and Background propagation so its Pods are removed too. Idempotent |
 
 Errors are returned as `{ "error", "code" }`: 400 `BAD_REQUEST` for an invalid body or id, 404 `ID_NOT_FOUND` for an unknown id, and, for taskstatus, tasklogs, tasksuspend and taskcleanup, 502 `UPSTREAM_ERROR` when the Kubernetes API call fails. taskstart returns 400 for an invalid body and 404 `CRD_NOT_FOUND`; any other failure (for example a Kubernetes API error or a malformed resource) is not mapped and results in a 500.
 
